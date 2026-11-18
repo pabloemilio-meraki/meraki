@@ -218,6 +218,25 @@
       </div>
     </a>
   </div>
+  <div style="max-width:1180px;margin:0 auto;padding:0 clamp(20px,max(5vw,10vw - 48px),96px) clamp(48px,7vw,80px);position:relative;z-index:1;display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <p style="margin:0;font:600 12px/1 var(--tf);letter-spacing:.18em;color:#e55b1e">ÉVÉNEMENTS PONCTUELS</p>
+      <h2 style="margin:0;font:700 clamp(22px,3.4vw,30px)/1.15 var(--tf);letter-spacing:-.018em;color:#fff">Des temps forts à faire connaître</h2>
+      <p style="margin:0;max-width:64ch;font:500 15px/1.65 'Outfit';color:#b9b1a7">Affiches et supports de communication pour des événements locaux, conçus pour attirer du monde le jour J.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:24px">
+      <article style="display:flex;gap:18px;align-items:center;padding:16px;border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12)">
+        <button type="button" data-lb="/nocturne-commercants-muzillac.webp" data-lb-alt="Affiche de la Nocturne des commerçants, bourg de Muzillac" onClick="{{ openLb }}" aria-label="Agrandir l'affiche Nocturne des commerçants" style="flex:none;align-self:flex-start;width:clamp(120px,32%,160px);display:block;border-radius:10px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.4);transition:transform .25s ease;padding:0;border:0;background:none;cursor:zoom-in;font:inherit" style-hover="transform:translateY(-3px) rotate(-1deg)"><img loading="lazy" decoding="async" src="/nocturne-commercants-muzillac.webp" width="1000" height="1414" alt="Affiche de la Nocturne des commerçants : croissant de lune sur un ciel étoilé violet, vendredi 27 novembre, commerces ouverts jusqu'à 21h30, bourg de Muzillac" style="display:block;width:100%;height:auto" /></button>
+        <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;justify-content:center">
+          <span style="align-self:flex-start;padding:5px 12px;border-radius:999px;background:rgba(150,90,220,.22);color:#c9a6f5;font:600 11px/1 var(--tf);letter-spacing:.08em;text-transform:uppercase">Affiche</span>
+          <h3 style="margin:0;font:700 20px/1.2 var(--tf);letter-spacing:-.012em;color:#fff">Nocturne des commerçants</h3>
+          <p style="margin:0;font:500 13px/1.4 'Outfit';color:#d9cfc4">Bourg de Muzillac · Vendredi 27 novembre</p>
+          <p style="margin:0;font:400 14px/1.6 'Outfit';color:#b9b1a7">Une ambiance nocturne et féerique pour donner envie de flâner dans le bourg en soirée.</p>
+          <button type="button" data-lb="/nocturne-commercants-muzillac.webp" data-lb-alt="Affiche de la Nocturne des commerçants, bourg de Muzillac" onClick="{{ openLb }}" style="align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;font:600 13px/1 'Outfit';color:#e55b1e;text-decoration:none;padding:0;border:0;background:none;cursor:pointer" style-hover="color:#f87434">Voir l'affiche en grand ⤢</button>
+        </div>
+      </article>
+    </div>
+  </div>
   <div style="padding:clamp(36px,6vw,52px) clamp(20px,max(5vw,10vw - 48px),96px);background:#4c7a5a;color:#fff;position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:26px">
     <div><h2 style="margin:0 0 8px;font:700 clamp(21px,3.2vw,26px)/1.25 var(--tf);letter-spacing:-.015em">Un projet en tête ?</h2><p style="margin:0;font:400 15px/1.5 'Outfit';opacity:.9">Un mail, une réponse sous 24 h.</p></div>
     <a href="mailto:contact@meraki-communication.fr" class="mailCta" style="padding:15px 26px;border-radius:999px;background:#fff;color:#1c1b1a;font:600 14px/1 'Outfit';white-space:nowrap;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease,color .18s ease" style-hover="transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.2);color:#e55b1e">contact@meraki-communication.fr</a>
@@ -227,6 +246,12 @@
     <span style="display:flex;align-items:center;gap:14px;margin-left:auto"><a href="https://www.linkedin.com/in/paul-emile-le-doridour-5a92891a4/" target="_blank" rel="noopener" aria-label="LinkedIn de Paul-Emile Le Doridour" style="display:grid;place-items:center;width:44px;height:44px;margin:0 -13px"><img src="/linkedin-icon.png" alt="" style="width:18px;height:18px;object-fit:contain" /></a><a href="mailto:contact@meraki-communication.fr" style="display:inline-flex;align-items:center;min-height:44px;color:#8d867d;text-decoration:none" style-hover="color:#e55b1e">contact@meraki-communication.fr</a></span>
   </div>
 </div>
+<sc-if value="{{ lbOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-modal="true" aria-label="{{ lbAlt }}" onClick="{{ closeLb }}" style="position:fixed;inset:0;z-index:1000;background:rgba(12,11,10,.9);display:flex;align-items:center;justify-content:center;padding:clamp(16px,4vw,48px);box-sizing:border-box;cursor:zoom-out">
+    <img id="lbImg" alt="{{ lbAlt }}" style="display:block;max-width:100%;max-height:100%;width:auto;height:auto;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6)" />
+    <button type="button" id="lbClose" onClick="{{ closeLb }}" aria-label="Fermer" style="position:absolute;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#1c1b1a;font:700 22px/1 var(--tf);cursor:pointer;display:grid;place-items:center">✕</button>
+  </div>
+</sc-if>
 </sc-if>
 
 <sc-if value="{{ isAgilitek }}" hint-placeholder-val="{{ false }}">
@@ -519,7 +544,7 @@ class Component extends DCLogic {
     const h = (location.hash || "").replace("#", "");
     return this._PATHS[h] ? h : "accueil";
   }
-  state = { page: this._locPage() };
+  state = { page: this._locPage(), lb: null };
   heroRef = React.createRef();
   spotRef = React.createRef();
   onHeroMove = (e) => {
@@ -568,9 +593,16 @@ class Component extends DCLogic {
       if (post && post.getBoundingClientRect().top < 0) post.scrollIntoView({ behavior: "smooth", block: "start" });
     };
     document.addEventListener("change", this._moreChange);
+    this._lbKey = (e) => { if (e.key === "Escape" && this.state.lb) this._closeLb(); };
+    document.addEventListener("keydown", this._lbKey);
     this._sync();
     this._clearMask();
     this._applyRes();
+  }
+  _closeLb() {
+    if (!this.state.lb) return;
+    this.setState({ lb: null });
+    const r = this._lbReturn; if (r && r.focus) setTimeout(() => r.focus(), 0);
   }
   _clearMask() {
     clearTimeout(this._t);
@@ -579,7 +611,7 @@ class Component extends DCLogic {
       if (el) { el.style.webkitMaskImage = "none"; el.style.maskImage = "none"; }
     }, 1900);
   }
-  componentDidUpdate(pp, ps) { this._applyRes(); this._hz(); if (this.state.page === "accueil" && ps && ps.page !== "accueil") { this._phK = null; this._pillStyle(null); this._phSrc(); const ct = document.getElementById("phCvTxt"); if (ct) ct.style.opacity = "0"; } if (this.state.page === "accueil") this._clearMask(); }
+  componentDidUpdate(pp, ps) { if (!!this.state.lb !== !!(ps && ps.lb)) { document.body.style.overflow = this.state.lb ? "hidden" : ""; if (this.state.lb) { const im = document.getElementById("lbImg"); if (im) im.src = this.state.lb.src; const c = document.getElementById("lbClose"); if (c) c.focus(); } } if (this.state.lb && ps && ps.page !== this.state.page) this.setState({ lb: null }); this._applyRes(); this._hz(); if (this.state.page === "accueil" && ps && ps.page !== "accueil") { this._phK = null; this._pillStyle(null); this._phSrc(); const ct = document.getElementById("phCvTxt"); if (ct) ct.style.opacity = "0"; } if (this.state.page === "accueil") this._clearMask(); }
   _SEG = { rs: [5.1, 8.2], cv: [8.85, 11.87], vp: [12.4, 15.47], pr: [16.1, 19.12], fo: [19.65, 22.6] };
   _phK = null; _phV = 0;
   _pillStyle(k) {
@@ -706,7 +738,7 @@ class Component extends DCLogic {
     const act = Math.round(pos);
     w.querySelectorAll("[data-hz-dot]").forEach((d, i) => { d.style.width = i === act ? "26px" : "12px"; d.style.background = i === act ? "#e55b1e" : "#e4dccf"; });
   };
-  componentWillUnmount() { window.removeEventListener("hashchange", this._sync); window.removeEventListener("popstate", this._sync); window.removeEventListener("click", this._navClick, true); document.removeEventListener("change", this._moreChange); clearTimeout(this._t); window.removeEventListener("scroll", this._hz, true); cancelAnimationFrame(this._phRaf); clearTimeout(this._demoT); clearTimeout(this._demoT2); if (this._phUrl) URL.revokeObjectURL(this._phUrl); window.removeEventListener("resize", this._hz); }
+  componentWillUnmount() { window.removeEventListener("hashchange", this._sync); window.removeEventListener("popstate", this._sync); window.removeEventListener("click", this._navClick, true); document.removeEventListener("change", this._moreChange); document.removeEventListener("keydown", this._lbKey); document.body.style.overflow = ""; clearTimeout(this._t); window.removeEventListener("scroll", this._hz, true); cancelAnimationFrame(this._phRaf); clearTimeout(this._demoT); clearTimeout(this._demoT2); if (this._phUrl) URL.revokeObjectURL(this._phUrl); window.removeEventListener("resize", this._hz); }
   renderVals() {
     const p = this.state.page;
     return {
@@ -724,6 +756,10 @@ class Component extends DCLogic {
       pfEnter: (e) => { if (!window.matchMedia("(hover: hover)").matches) return; this.setState({ pfHover: e.currentTarget.dataset.pf }); },
       pfLeave: () => this.setState({ pfHover: null }),
       isMentions: p === "mentions",
+      lbOpen: !!this.state.lb,
+      lbAlt: this.state.lb ? this.state.lb.alt : "",
+      openLb: (e) => { e.preventDefault(); e.stopPropagation(); const t = e.currentTarget; this._lbReturn = t; this.setState({ lb: { src: t.dataset.lb, alt: t.dataset.lbAlt || "" } }); },
+      closeLb: (e) => { if (e) e.stopPropagation(); this._closeLb(); },
     };
   }
 }
