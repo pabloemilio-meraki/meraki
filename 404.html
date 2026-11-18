@@ -600,6 +600,8 @@ class Component extends DCLogic {
     this._applyRes();
   }
   _closeLb() {
+    document.body.style.overflow = "";
+    this._lbShown = false; this._lbPage = null;
     if (!this.state.lb) return;
     this.setState({ lb: null });
     const r = this._lbReturn; if (r && r.focus) setTimeout(() => r.focus(), 0);
@@ -611,7 +613,7 @@ class Component extends DCLogic {
       if (el) { el.style.webkitMaskImage = "none"; el.style.maskImage = "none"; }
     }, 1900);
   }
-  componentDidUpdate(pp, ps) { if (!!this.state.lb !== !!(ps && ps.lb)) { document.body.style.overflow = this.state.lb ? "hidden" : ""; if (this.state.lb) { const im = document.getElementById("lbImg"); if (im) im.src = this.state.lb.src; const c = document.getElementById("lbClose"); if (c) c.focus(); } } if (this.state.lb && ps && ps.page !== this.state.page) this.setState({ lb: null }); this._applyRes(); this._hz(); if (this.state.page === "accueil" && ps && ps.page !== "accueil") { this._phK = null; this._pillStyle(null); this._phSrc(); const ct = document.getElementById("phCvTxt"); if (ct) ct.style.opacity = "0"; } if (this.state.page === "accueil") this._clearMask(); }
+  componentDidUpdate(pp, ps) { const lbOn = !!this.state.lb; if (lbOn !== !!this._lbShown) { this._lbShown = lbOn; document.body.style.overflow = lbOn ? "hidden" : ""; if (lbOn) { const im = document.getElementById("lbImg"); if (im) im.src = this.state.lb.src; const c = document.getElementById("lbClose"); if (c) c.focus(); } } if (lbOn && this._lbPage && this._lbPage !== this.state.page) this._closeLb(); if (lbOn) this._lbPage = this.state.page; this._applyRes(); this._hz(); if (this.state.page === "accueil" && ps && ps.page !== "accueil") { this._phK = null; this._pillStyle(null); this._phSrc(); const ct = document.getElementById("phCvTxt"); if (ct) ct.style.opacity = "0"; } if (this.state.page === "accueil") this._clearMask(); }
   _SEG = { rs: [5.1, 8.2], cv: [8.85, 11.87], vp: [12.4, 15.47], pr: [16.1, 19.12], fo: [19.65, 22.6] };
   _phK = null; _phV = 0;
   _pillStyle(k) {
